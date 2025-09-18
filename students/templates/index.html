@@ -76,7 +76,7 @@
   
         <div class="row">
             <div class="col">
-            Total number of Students
+            Number of Students: {{ total_student }}
             </div>
             
         </div>
@@ -110,15 +110,18 @@
               </tr>
             </thead>
             <tbody>
+              {% for item in all_student%}
               <tr>
-                <th scope="row">1</th>
-                <td>Mark</td>
-                <td>me@school.co</td>
-                <td>0705663635</td>
-                <td>Male</td>
-                <td>80%</td>
+                
+                <th scope="row">{{ item.id }}</th>
+                <td>{{ item.fname }} {{ item.lname }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.phone }}</td>
+                <td>{{ item.gender }}</td>
+                <td>{{ item.dob }}</td>
                 <td>View</td>
               </tr>
+              {% endfor %}
               
             </tbody>
           </table>
